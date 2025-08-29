@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNIX Monitoring System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- شاشة الدخول -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <h2>🔐 تسجيل دخول</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="اسم المستخدم" required>
+                <input type="password" id="password" placeholder="كلمة المرور" required>
+                <button type="submit">دخول</button>
+            </form>
+            <p id="login-error" style="color: red; display: none;">❌ بيانات خاطئة</p>
+        </div>
+    </div>
+
+    <!-- نافذة الفيديو عند العُطل الكلي -->
+    <div id="video-overlay" class="video-overlay">
+        <div class="video-container">
+            <video id="alert-video" controls></video>
+            <h3 id="video-caption">الروبوت علق</h3>
+            <button onclick="closeVideo()">إغلاق</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- الرأس -->
+        <div class="header">
+            <div class="lang-switch">
+                <button class="btn btn-lang" onclick="toggleLanguage()">🌐 تبديل اللغة</button>
+            </div>
+            <img src="logo.png" alt="شعار LUNIX" class="logo">
+            <h1>🌊 LUNIX Monitoring System</h1>
+            <p>نظام مراقبة روبوت تنظيف الشباك – فريق LUNIX</p>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="stats">
+            <div>⏱️ التشغيل: <span id="uptime">00:00:00</span></div>
+            <div>🔔 التنبيهات: <span id="alert-count">0</span></div>
+        </div>
+
+        <!-- البطاريات -->
+        <div class="battery-section">
+            <div class="battery">
+                <h3>🔋 بطارية 12V</h3>
+                <div class="bar" id="battery-12"></div>
+                <span id="battery-12-text">100%</span>
+            </div>
+            <div class="battery">
+                <h3>🔋 بطارية 7.4V</h3>
+                <div class="bar" id="battery-74"></div>
+                <span id="battery-74-text">100%</span>
+            </div>
+        </div>
+
+        <!-- الحالة والاهتزاز -->
+        <div class="main-grid">
+            <div class="card">
+                <h2>📊 مستوى الاهتزاز</h2>
+                <div id="vibration" class="value">جاري التحميل...</div>
+            </div>
+
+            <div class="card" id="status-card">
+                <h2>📡 الحالة</h2>
+                <div id="status">جاري الاتصال...</div>
+            </div>
+
+            <div class="card">
+                <h2>🌊 عمق الروبوت</h2>
+                <div id="depth" class="value">جاري القياس...</div>
+            </div>
+        </div>
+
+        <!-- خريطة LiDAR -->
+        <div class="map-section">
+            <h3>🗺️ خريطة 2D LiDAR</h3>
+            <canvas id="robot-map" width="1000" height="300"></canvas>
+        </div>
+
+        <!-- السجل -->
+        <div class="logs">
+            <h3>📋 السجل (Recent Events)</h3>
+            <ul id="log-list"></ul>
+            <p class="update-note">🔄 يتم التحديث التلقائي كل ثانيتين</p>
+        </div>
+
+        <!-- الأزرار -->
+        <div class="buttons">
+            <button class="btn btn-sound" onclick="toggleSound()">🔇 إيقاف/تشغيل الصوت</button>
+            <button class="btn btn-excel" onclick="downloadExcel()">📥 تحميل البيانات (Excel)</button>
+            <button class="btn btn-report" onclick="generateDailyReport()">📄 توليد تقرير يومي</button>
+            <button class="btn btn-mode" onclick="toggleMode()">🌙 تبديل الوضع</button>
+            <button class="btn btn-reset" onclick="clearLogs()">🗑️ إعادة تعيين السجل</button>
+        </div>
+
+        <!-- تقويم التقارير -->
+        <div class="report-calendar">
+            <h3>📅 التقارير اليومية</h3>
+            <ul id="report-list"></ul>
+        </div>
+    </div>
+
+    <!-- صوت التنبيه -->
+    <audio id="alert-sound" src="https://www.soundjay.com/buttons/sounds/button-1.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

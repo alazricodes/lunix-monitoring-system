@@ -1,0 +1,13 @@
+مشروع LUNIX Monitoring System
+
+الملفات:
+- index.html: الواجهة الرئيسية
+- style.css: التصميم
+- script.js: المنطق الكامل
+- logo.png: ضع شعار LUNIX هنا
+- alert.mp4: ضع فيديو العُطل هنا
+
+التشغيل:
+1. افتح index.html في المتصفح
+2. استخدم: username=lunix, password=squad10
+3. للرفع على الإنترنت: استخدم Vercel أو Netlify
